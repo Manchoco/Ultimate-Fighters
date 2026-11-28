@@ -8,7 +8,8 @@ const BUILD = Date.now().toString(36);
 
 // Code lisible pour Sentry : seulement si la clé SENTRY_AUTH_TOKEN est réglée (Vercel, en secret).
 // Les fichiers .map sont envoyés à Sentry puis supprimés : ils ne sont jamais publiés sur le site.
-const sentryToken = process.env.SENTRY_AUTH_TOKEN;
+// (nom accepté en majuscules ou tel que saisi sur Vercel : Sentry_Auth_Token)
+const sentryToken = process.env.SENTRY_AUTH_TOKEN || process.env.Sentry_Auth_Token;
 
 export default defineConfig({
   define: { __BUILD__: JSON.stringify(BUILD) },
