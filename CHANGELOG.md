@@ -7,6 +7,7 @@ Pour revenir à une version précédente : tableau de bord Vercel → Deployment
 - Menus jouables au clavier : flèches ou ZQSD pour choisir, Entrée ou Espace pour valider (accueil, défis, résultats, pause).
 - Phaser est servi dans un fichier séparé : il reste en cache entre deux mises à jour, seul le code du jeu (≈45 Ko) est retéléchargé.
 - Signalement des plantages avec Sentry (actif dès que `VITE_SENTRY_DSN` est réglée sur Vercel ; 10 envois max par partie, aucune donnée personnelle).
+- Code lisible envoyé à Sentry à chaque publication si `SENTRY_AUTH_TOKEN` est réglée sur Vercel (les fichiers .map ne sont jamais publiés).
 - En-têtes de sécurité ajoutés (X-Content-Type-Options, Referrer-Policy, Permissions-Policy).
 
 ## 2026-11-28
