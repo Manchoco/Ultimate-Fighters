@@ -1,4 +1,5 @@
 import Phaser from 'phaser';
+import { initMonitoring, attachGame } from './systems/Monitoring.js';
 import { BootScene } from './scenes/BootScene.js';
 import { TitleScene } from './scenes/TitleScene.js';
 import { SelectScene } from './scenes/SelectScene.js';
@@ -14,6 +15,9 @@ import { ChallengesScene } from './scenes/ChallengesScene.js';
 import '@fontsource/permanent-marker/400.css';
 import '@fontsource/barlow-condensed/800-italic.css';
 import '@fontsource/barlow-semi-condensed/600.css';
+
+// Signalement des plantages : démarré avant tout le reste pour ne rien manquer
+initMonitoring();
 
 // Phaser dessine le texte sur un canvas : les polices doivent être chargées avant.
 const fontsReady = Promise.race([
@@ -40,6 +44,7 @@ const game = new Phaser.Game({
 });
 
 window.__UF__ = game; // utile pour les tests automatisés
+attachGame(game);
 
 // Plein écran automatique au premier toucher / clic, puis verrouillage en paysage.
 // (Les navigateurs exigent un geste de l'utilisateur ; l'iPhone n'autorise ni l'un ni l'autre :

@@ -8,7 +8,7 @@ export default defineConfig({
   build: {
     // Phaser (≈1,4 Mo) dans son propre fichier : il ne change pas d'une publication à l'autre,
     // donc le navigateur le garde en cache et ne retélécharge que le code du jeu.
-    rollupOptions: { output: { manualChunks: { phaser: ['phaser'] } } },
+    rollupOptions: { output: { manualChunks: { phaser: ['phaser'], sentry: ['@sentry/browser'] } } },
     chunkSizeWarningLimit: 1600,
   },
 });

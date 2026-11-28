@@ -12,6 +12,7 @@
     "@fontsource/barlow-condensed": "^5.3.0",
     "@fontsource/barlow-semi-condensed": "^5.3.0",
     "@fontsource/permanent-marker": "^5.3.0",
+    "@sentry/browser": "^11.20.0",
     "phaser": "^3.90.0"
   },
   "devDependencies": {

@@ -35,7 +35,7 @@ npm run dev      # serveur local
 npm run build    # version de production dans dist/
 ```
 
-Technologies : [Phaser 3](https://phaser.io) + Vite. Les poses sont générées par `tools/rig.py`. Déploiement : Vercel. Historique des versions et procédure de retour arrière : [CHANGELOG.md](CHANGELOG.md).
+Technologies : [Phaser 3](https://phaser.io) + Vite. Les poses sont générées par `tools/rig.py`. Déploiement : Vercel. Plantages signalés à Sentry si la variable `VITE_SENTRY_DSN` est définie (sinon le module n'est pas inclus). Historique des versions et procédure de retour arrière : [CHANGELOG.md](CHANGELOG.md).
 
 ## Crédits
 
