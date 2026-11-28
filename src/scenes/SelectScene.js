@@ -3,7 +3,7 @@ import { FIGHTERS, AHOU, BOSS } from '../data/fighters.js';
 import { Assets } from '../systems/Assets.js';
 import { STAGES } from '../data/stages.js';
 import { Sfx, Music } from '../systems/Sfx.js';
-import { FONT, button, fullscreenButton } from './ui.js';
+import { FONT, button, fullscreenButton, FONT_TEXT, FONT_TITLE } from './ui.js';
 import { Progress, applyCostume } from '../systems/Progress.js';
 
 
@@ -29,7 +29,7 @@ export class SelectScene extends Phaser.Scene {
     bg.setScale(H / bg.height);
     Music.play(this, 'menu', 0.3);
 
-    this.header = this.add.text(W / 2, 34, '', { fontFamily: FONT, fontSize: '44px', color: '#ffd23a', stroke: '#000', strokeThickness: 6 }).setOrigin(0.5);
+    this.header = this.add.text(W / 2, 34, '', { fontFamily: FONT_TITLE, fontSize: '44px', color: '#ffd23a', stroke: '#000', strokeThickness: 6 }).setOrigin(0.5);
 
     // Grille de portraits (4 × 2, ou 5 × 2 avec Ahou) en bas à droite
     const cell = this.cols === 5 ? 104 : 122, step = cell + 10;
@@ -48,14 +48,14 @@ export class SelectScene extends Phaser.Scene {
 
     // Fiche du combattant (à gauche)
     this.big = this.add.image(250, 690, `f_${this.roster[0].id}`).setOrigin(0.5, 1);
-    this.nameTxt = this.add.text(700, 110, '', { fontFamily: FONT, fontSize: '54px', color: '#fff', stroke: '#000', strokeThickness: 7 });
+    this.nameTxt = this.add.text(700, 110, '', { fontFamily: FONT_TITLE, fontSize: '54px', color: '#fff', stroke: '#000', strokeThickness: 7 });
     this.titleTxt = this.add.text(702, 172, '', { fontFamily: FONT, fontSize: '24px', color: '#ffd23a' });
     this.statBars = ['VITESSE', 'PUISSANCE', 'DÉFENSE'].map((lab, i) => {
       const y = 222 + i * 34;
       this.add.text(702, y, lab, { fontFamily: FONT, fontSize: '22px', color: '#ddd' });
       return [0, 1, 2, 3, 4].map((k) => this.add.rectangle(850 + k * 46, y + 13, 40, 18, 0x333344).setStrokeStyle(1, 0x000000));
     });
-    this.movesTxt = this.add.text(702, 330, '', { fontFamily: FONT, fontSize: '17px', color: '#fff', lineSpacing: 8, wordWrap: { width: 560 } });
+    this.movesTxt = this.add.text(702, 330, '', { fontFamily: FONT_TEXT, fontSize: '17px', color: '#fff', lineSpacing: 8, wordWrap: { width: 560 } });
     this.vsImg = null;
 
     this.okBtn = button(this, 1170, 690, 'VALIDER', () => this.confirm(), { size: 30, bg: '#b8860bcc' });
@@ -170,7 +170,7 @@ export class SelectScene extends Phaser.Scene {
     const W = this.scale.width, H = this.scale.height;
     this.stageUI = this.add.container(0, 0).setDepth(50);
     const bg = this.add.rectangle(0, 0, W, H, 0x0b0820, 0.95).setOrigin(0).setInteractive();
-    const t = this.add.text(W / 2, 40, 'CHOISIS L\'ARÈNE', { fontFamily: FONT, fontSize: '44px', color: '#ffd23a', stroke: '#000', strokeThickness: 6 }).setOrigin(0.5);
+    const t = this.add.text(W / 2, 40, 'CHOISIS L\'ARÈNE', { fontFamily: FONT_TITLE, fontSize: '44px', color: '#ffd23a', stroke: '#000', strokeThickness: 6 }).setOrigin(0.5);
     this.stageUI.add([bg, t]);
     this.stageCells = STAGES.map((s, i) => {
       const col = i % 4, row = Math.floor(i / 4);

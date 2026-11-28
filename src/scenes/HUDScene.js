@@ -3,7 +3,7 @@ import { Controls } from '../systems/Controls.js';
 import { MAX_HP, MAX_SUPER } from '../systems/Fighter.js';
 import { Sfx } from '../systems/Sfx.js';
 
-import { FONT } from './ui.js';
+import { FONT, FONT_TEXT, FONT_TITLE } from './ui.js';
 
 // Interface du combat, dans une scène séparée pour ne pas suivre le zoom de la caméra.
 export class HUDScene extends Phaser.Scene {
@@ -53,13 +53,13 @@ export class HUDScene extends Phaser.Scene {
       .setOrigin(0.5).setInteractive({ useHandCursor: true });
     pb.on('pointerdown', () => this.fight.togglePause());
 
-    this.bannerText = this.add.text(W / 2, 300, '', { fontFamily: FONT, fontSize: '96px', color: '#fff', stroke: '#000', strokeThickness: 10 }).setOrigin(0.5).setDepth(50).setAlpha(0);
+    this.bannerText = this.add.text(W / 2, 300, '', { fontFamily: FONT_TITLE, fontSize: '96px', color: '#fff', stroke: '#000', strokeThickness: 10 }).setOrigin(0.5).setDepth(50).setAlpha(0);
     this.comboTxt = { left: null, right: null };
 
     // Aide clavier (PC) au premier round
     if (!this.controls.touchEnabled) {
-      const help = this.add.text(W / 2, 708, '← → / Q D marcher (double appui : ruée) · ↑ / Z saut · reculer = garde · J poing · K pied · H prise · L spé 1 · I spé 2 · O super · T provoquer · Échap pause', {
-        fontFamily: FONT, fontSize: '15px', color: '#fff', backgroundColor: '#00000099', padding: { x: 10, y: 4 },
+      const help = this.add.text(W / 2, 708, 'Q D marcher (×2 : ruée) · Z saut · reculer = garde · J poing · K pied · H prise · L / I spéciaux · O super · T provoquer · Échap pause', {
+        fontFamily: FONT_TEXT, fontSize: '15px', color: '#fff', backgroundColor: '#00000099', padding: { x: 10, y: 4 },
       }).setOrigin(0.5, 1);
       this.time.delayedCall(9000, () => this.tweens.add({ targets: help, alpha: 0, duration: 800 }));
     }
@@ -79,7 +79,7 @@ export class HUDScene extends Phaser.Scene {
       `SUPER (O) ${d.sup.name} : ${d.sup.desc}`,
     ];
     this.trainPanel = this.add.text(W / 2, 150, lines.join('\n'), {
-      fontFamily: FONT, fontSize: '15px', color: '#fff', backgroundColor: '#000000aa', padding: { x: 12, y: 8 }, align: 'center', lineSpacing: 4,
+      fontFamily: FONT_TEXT, fontSize: '15px', color: '#fff', backgroundColor: '#000000aa', padding: { x: 12, y: 8 }, align: 'center', lineSpacing: 4,
     }).setOrigin(0.5, 0);
     const modes = ['MANNEQUIN : IMMOBILE', 'MANNEQUIN : SE PROTÈGE', 'MANNEQUIN : SAUTE', 'MANNEQUIN : SE BAT'];
     const mk = (x, label, cb) => {
@@ -120,7 +120,7 @@ export class HUDScene extends Phaser.Scene {
     const t = this.bannerText;
     this.tweens.killTweensOf(t);
     t.setFontSize(96).setText(text).setColor(color);
-    const maxW = this.scale.width - 80; // la police Ojuju est large : on réduit si besoin
+    const maxW = this.scale.width - 80; // les annonces sont larges : on réduit si besoin
     if (t.width > maxW) t.setFontSize(Math.floor(96 * maxW / t.width));
     t.setAlpha(1).setScale(1.8);
     this.tweens.add({ targets: t, scale: 1, duration: 220, ease: 'Back.easeOut' });
@@ -149,7 +149,7 @@ export class HUDScene extends Phaser.Scene {
     const band = this.add.rectangle(W / 2, 360, W, 150, 0x000000, 0.75);
     const stripe = this.add.rectangle(side === 'left' ? -W : W * 2, 360, W, 8, f.data.sup.color);
     const img = this.add.image(side === 'left' ? 160 : W - 160, 450, `p_${f.data.id}`).setDisplaySize(190, 190).setOrigin(0.5, 1);
-    const txt = this.add.text(W / 2, 360, f.data.sup.name.toUpperCase(), { fontFamily: FONT, fontSize: '64px', color: c.rgba, stroke: '#000', strokeThickness: 8 }).setOrigin(0.5);
+    const txt = this.add.text(W / 2, 360, f.data.sup.name.toUpperCase(), { fontFamily: FONT_TITLE, fontSize: '64px', color: c.rgba, stroke: '#000', strokeThickness: 8 }).setOrigin(0.5);
     txt.setAlpha(0).setScale(1.5);
     this.tweens.add({ targets: stripe, x: W / 2, duration: 200 });
     this.tweens.add({ targets: txt, alpha: 1, scale: 1, duration: 200 });
@@ -160,7 +160,7 @@ export class HUDScene extends Phaser.Scene {
     const W = this.scale.width, H = this.scale.height;
     const c = this.add.container(0, 0).setDepth(300).setVisible(false);
     const bg = this.add.rectangle(0, 0, W, H, 0x000000, 0.7).setOrigin(0).setInteractive();
-    const title = this.add.text(W / 2, 200, 'PAUSE', { fontFamily: FONT, fontSize: '80px', color: '#ffd23a', stroke: '#000', strokeThickness: 8 }).setOrigin(0.5);
+    const title = this.add.text(W / 2, 200, 'PAUSE', { fontFamily: FONT_TITLE, fontSize: '80px', color: '#ffd23a', stroke: '#000', strokeThickness: 8 }).setOrigin(0.5);
     const mkBtn = (y, label, cb) => {
       const b = this.add.text(W / 2, y, label, { fontFamily: FONT, fontSize: '40px', color: '#fff', backgroundColor: '#2a1f5c', padding: { x: 30, y: 10 } }).setOrigin(0.5).setInteractive({ useHandCursor: true });
       b.on('pointerdown', () => { Sfx.select(); cb(); });

@@ -2,7 +2,7 @@ import { Assets } from '../systems/Assets.js';
 import Phaser from 'phaser';
 import { fighterById } from '../data/fighters.js';
 import { Sfx, Music } from '../systems/Sfx.js';
-import { FONT, button } from './ui.js';
+import { FONT, button, FONT_TEXT, FONT_TITLE } from './ui.js';
 import { Progress } from '../systems/Progress.js';
 
 export class ResultScene extends Phaser.Scene {
@@ -26,7 +26,7 @@ export class ResultScene extends Phaser.Scene {
 
     if (won) Music.play(this, 'victory', 0.45, false);
     const head = champion ? 'CHAMPION !' : won ? 'VICTOIRE !' : 'DÉFAITE…';
-    this.add.text(860, 110, head, { fontFamily: FONT, fontSize: champion ? '96px' : '110px', color: won ? '#ffd23a' : '#ff4b4b', stroke: '#000', strokeThickness: 12 }).setOrigin(0.5);
+    this.add.text(860, 110, head, { fontFamily: FONT_TITLE, fontSize: champion ? '96px' : '110px', color: won ? '#ffd23a' : '#ff4b4b', stroke: '#000', strokeThickness: 12 }).setOrigin(0.5);
     Sfx.announce(champion ? `${me.name}, champion d'Ultimate Fighters !` : won ? 'Victoire !' : 'Défaite', champion ? [me.id, 'champion'] : [won ? 'victoire' : 'defaite']);
 
     const line = champion
@@ -39,7 +39,7 @@ export class ResultScene extends Phaser.Scene {
     this.add.text(860, 290, `SCORE : ${(c.score || 0).toLocaleString('fr-FR')}${c.mode === 'arcade' ? `   ·   RECORD : ${res.best.toLocaleString('fr-FR')}` : ''}`, { fontFamily: FONT, fontSize: '26px', color: '#ffd23a', stroke: '#000', strokeThickness: 5 }).setOrigin(0.5);
     const msgs = [...res.news.map((n) => `DÉFI RÉUSSI : ${n.name} — ${n.desc}`), ...res.unlocks.map((u) => `DÉBLOQUÉ : ${u}`)];
     msgs.slice(0, 4).forEach((m, i) => {
-      const t = this.add.text(860, 330 + i * 30, m, { fontFamily: FONT, fontSize: '18px', color: m.startsWith('DÉBLOQUÉ') ? '#7dff6a' : '#ffffff', stroke: '#000', strokeThickness: 4 }).setOrigin(0.5).setAlpha(0);
+      const t = this.add.text(860, 330 + i * 30, m, { fontFamily: FONT_TEXT, fontSize: '18px', color: m.startsWith('DÉBLOQUÉ') ? '#7dff6a' : '#ffffff', stroke: '#000', strokeThickness: 4 }).setOrigin(0.5).setAlpha(0);
       this.tweens.add({ targets: t, alpha: 1, delay: 400 + i * 350, duration: 300, onStart: () => Sfx.confirm() });
     });
     const by = msgs.length ? 330 + Math.min(4, msgs.length) * 30 + 40 : 380;

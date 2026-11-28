@@ -47,6 +47,9 @@ function noise({ dur = 0.12, vol = 0.4, freq = 1200, q = 0.8, type = 'bandpass',
   s.connect(f).connect(g).connect(master); s.start(t);
 }
 
+// nombre de variantes de chaque son enregistré (fichiers assets/sfx/<nom><n>.ogg|mp3)
+export const SAMPLES = { punchM: 5, punchH: 5, block: 3, thud: 2 };
+
 export const Sfx = {
   unlock() { ac(); },
   isMuted() { return muted; },
@@ -57,19 +60,31 @@ export const Sfx = {
     if (scene) scene.sound.mute = muted;
     return muted;
   },
+  // ---------- Échantillons enregistrés (Kenney « Impact Sounds », CC0) ----------
+  // Une variante au hasard, légèrement désaccordée : un enchaînement ne sonne pas comme une mitraillette.
+  // Renvoie false si le son n'est pas (encore) chargé : l'appelant joue alors la version synthétisée.
+  sample(name, vol = 1) {
+    const n = SAMPLES[name]; const g = this.voiceGame;
+    if (muted || !n || !g) return false;
+    const key = `sfx_${name}${Math.floor(Math.random() * n)}`;
+    if (!g.cache.audio.exists(key)) return false;
+    try { g.sound.play(key, { volume: vol, detune: Math.round((Math.random() - 0.5) * 300) }); return true; } catch (e) { return false; }
+  },
   whoosh(heavy = false) { noise({ dur: heavy ? 0.22 : 0.13, vol: 0.25, freq: heavy ? 700 : 1600, sweep: heavy ? 250 : 500, q: 1.2 }); },
   hit(power = 1) {
+    if (this.sample('punchM', 0.75)) { tone({ type: 'sine', f0: 110, f1: 40, dur: 0.12, vol: 0.35 }); return; }
     tone({ type: 'sine', f0: 160 * power, f1: 45, dur: 0.18, vol: 0.7 });
     noise({ dur: 0.09, vol: 0.55, freq: 2500, type: 'highpass', q: 0.5 });
     tone({ type: 'square', f0: 90, f1: 40, dur: 0.08, vol: 0.18 });
   },
   heavyHit() {
+    if (this.sample('punchH', 0.95)) { tone({ type: 'sine', f0: 100, f1: 28, dur: 0.3, vol: 0.55 }); return; } // + grave pour le poids
     tone({ type: 'sine', f0: 120, f1: 30, dur: 0.35, vol: 0.9 });
     noise({ dur: 0.2, vol: 0.6, freq: 900, sweep: 150, q: 0.7 });
   },
-  block() { tone({ type: 'triangle', f0: 1400, f1: 900, dur: 0.07, vol: 0.25 }); noise({ dur: 0.05, vol: 0.25, freq: 4000, type: 'highpass' }); },
+  block() { if (this.sample('block', 0.7)) return; tone({ type: 'triangle', f0: 1400, f1: 900, dur: 0.07, vol: 0.25 }); noise({ dur: 0.05, vol: 0.25, freq: 4000, type: 'highpass' }); },
   jump() { tone({ type: 'sine', f0: 220, f1: 420, dur: 0.12, vol: 0.15 }); },
-  land() { noise({ dur: 0.06, vol: 0.2, freq: 300, type: 'lowpass' }); },
+  land() { if (this.sample('thud', 0.35)) return; noise({ dur: 0.06, vol: 0.2, freq: 300, type: 'lowpass' }); },
   special() {
     tone({ type: 'sawtooth', f0: 200, f1: 900, dur: 0.25, vol: 0.18 });
     noise({ dur: 0.3, vol: 0.2, freq: 2000, sweep: 6000, q: 2 });
@@ -160,15 +175,21 @@ export const Music = {
     this.key = key;
     this.current = scene.sound.add(key, { loop, volume: 0 });
     this.current.play();
-    scene.tweens.add({ targets: this.current, volume, duration: 800 });
+    const snd = this.current; // fondu d'entrée protégé : le son peut être arrêté et détruit avant la fin
+    scene.tweens.addCounter({ from: 0, to: volume, duration: 800, onUpdate: (tw) => { if (snd.manager && !snd.pendingRemove) snd.setVolume(tw.getValue()); } });
   },
   stop(scene) {
     if (this.current) {
       const s = this.current;
       this.current = null; this.key = null;
       // fondu de sortie ; la destruction est garantie même si l'écran se ferme avant la fin du fondu
-      if (scene && scene.tweens) scene.tweens.add({ targets: s, volume: 0, duration: 400 });
-      setTimeout(() => { try { s.destroy(); } catch (e) { /* déjà détruite */ } }, 450);
+      // Le fondu suit l'horloge de l'écran (ralentie au K.O.), la destruction l'horloge réelle :
+      // on coupe donc le fondu avant de détruire le son, sinon il réglerait le volume d'un son détruit.
+      let fade = null;
+      if (scene && scene.tweens) {
+        fade = scene.tweens.addCounter({ from: s.volume, to: 0, duration: 400, onUpdate: (tw) => { if (s.manager && !s.pendingRemove) s.setVolume(tw.getValue()); } });
+      }
+      setTimeout(() => { try { fade?.remove(); } catch (e) { /* écran déjà fermé */ } try { s.destroy(); } catch (e) { /* déjà détruite */ } }, 450);
     }
   },
 };

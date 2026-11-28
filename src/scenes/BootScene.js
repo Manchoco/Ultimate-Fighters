@@ -1,4 +1,5 @@
 import Phaser from 'phaser';
+import { FONT, FONT_TITLE } from './ui.js';
 import { ALL_FIGHTERS } from '../data/fighters.js';
 import { Assets, V } from '../systems/Assets.js';
 import { STAGES } from '../data/stages.js';
@@ -9,10 +10,10 @@ export class BootScene extends Phaser.Scene {
 
   preload() {
     const W = this.scale.width, H = this.scale.height;
-    this.add.text(W / 2, H / 2 - 70, 'ULTIMATE FIGHTERS', { fontFamily: '"Sankofa Display", serif', fontSize: '64px', color: '#ffd23a' }).setOrigin(0.5);
+    this.add.text(W / 2, H / 2 - 70, 'ULTIMATE FIGHTERS', { fontFamily: FONT_TITLE, fontSize: '64px', color: '#ffd23a' }).setOrigin(0.5);
     const box = this.add.rectangle(W / 2, H / 2 + 10, 520, 26, 0x000000).setStrokeStyle(2, 0xffd23a);
     const bar = this.add.rectangle(W / 2 - 256, H / 2 + 10, 0, 18, 0xffd23a).setOrigin(0, 0.5);
-    const pct = this.add.text(W / 2, H / 2 + 56, 'Chargement… 0 %', { fontFamily: '"Ojuju", sans-serif', fontSize: '22px', color: '#fff' }).setOrigin(0.5);
+    const pct = this.add.text(W / 2, H / 2 + 56, 'Chargement… 0 %', { fontFamily: FONT, fontSize: '22px', color: '#fff' }).setOrigin(0.5);
     this.load.on('progress', (v) => { bar.width = 512 * v; pct.setText(`Chargement… ${Math.round(v * 100)} %`); });
     this.load.on('loaderror', (f) => console.warn('Fichier manquant :', f.key));
     void box;
@@ -33,6 +34,7 @@ export class BootScene extends Phaser.Scene {
   create() {
     // Enregistrements de l'annonceur déclarés dans voices.json (liste vide = voix de synthèse)
     Sfx.voiceGame = this.game;
+    this.sound.mute = Sfx.isMuted(); // le son coupé lors d'une visite précédente reste coupé (musique et voix comprises)
     this.scene.launch('Loader'); // chargeur permanent (arrière-plan)
     this.scene.start('Title');
     // ensuite, sans bloquer : les enregistrements de l'annonceur

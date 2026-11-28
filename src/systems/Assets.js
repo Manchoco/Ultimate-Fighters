@@ -1,6 +1,7 @@
 import Phaser from 'phaser';
 import { STAGES } from '../data/stages.js';
 import { fighterById } from '../data/fighters.js';
+import { SAMPLES } from './Sfx.js';
 
 // Chargement à la demande et en arrière-plan.
 // Au démarrage, on ne télécharge que le menu et la sélection. Le reste (animations des
@@ -23,6 +24,12 @@ export const Assets = {
   art: (id) => ({ type: 'image', key: `f_${id}`, url: V(`assets/fighters/${id}.webp`) }),
   portrait: (id) => ({ type: 'image', key: `p_${id}`, url: V(`assets/portraits/${id}.webp`) }),
   music: (k) => ({ type: 'audio', key: k, url: [V(`assets/audio/${k}.ogg`), V(`assets/audio/${k}.mp3`)] }),
+  fxAtlas: () => ({ type: 'atlas', key: 'fx', url: V('assets/fx/fx.webp'), json: V('assets/fx/fx.json') }),
+  // sons d'impact enregistrés : sfx_punchM0 … (voir SAMPLES dans Sfx.js)
+  sfx() {
+    return Object.entries(SAMPLES).flatMap(([n, c]) => Array.from({ length: c }, (_, i) =>
+      ({ type: 'audio', key: `sfx_${n}${i}`, url: [V(`assets/sfx/${n}${i}.ogg`), V(`assets/sfx/${n}${i}.mp3`)] })));
+  },
   rig(id) {
     const r = this.scene.cache.json.get('rigs')[id];
     return { type: 'spritesheet', key: `r_${id}`, url: V(`assets/rigs/${id}.webp`), cfg: { frameWidth: r.frameWidth, frameHeight: r.frameHeight } };
@@ -34,7 +41,7 @@ export const Assets = {
   // tout ce qu'il faut pour un combat (et l'écran de résultat qui suit)
   forFight(cfg, musicKey = this.fightMusic(cfg)) {
     return [this.rig(cfg.p1), this.rig(cfg.p2), this.stage(cfg.stage), this.art(cfg.p1), this.art(cfg.p2),
-      this.music(musicKey), this.music('victory')];
+      this.music(musicKey), this.music('victory'), this.fxAtlas(), ...this.sfx()];
   },
 
   has(d) {
@@ -50,6 +57,7 @@ export const Assets = {
     if (!missing.length) { cb?.(); return; }
     for (const d of missing) {
       if (d.type === 'spritesheet') s.load.spritesheet(d.key, d.url, d.cfg);
+      else if (d.type === 'atlas') s.load.atlas(d.key, d.url, d.json);
       else if (d.type === 'audio') s.load.audio(d.key, d.url);
       else s.load.image(d.key, d.url);
     }

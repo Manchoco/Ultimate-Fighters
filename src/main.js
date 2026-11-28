@@ -9,14 +9,18 @@ import { ResultScene } from './scenes/ResultScene.js';
 import { StoryScene } from './scenes/StoryScene.js';
 import { LoaderScene } from './systems/Assets.js';
 import { ChallengesScene } from './scenes/ChallengesScene.js';
-import '@fontsource/sankofa-display/400.css';
-import '@fontsource/ojuju/800.css';
+// Typographie inspirée des jeux de combat : marqueur graffiti « street » pour les annonces (Permanent Marker),
+// condensée italique pour l'interface et les chiffres (Barlow Condensed), semi-condensée droite pour les textes longs.
+import '@fontsource/permanent-marker/400.css';
+import '@fontsource/barlow-condensed/800-italic.css';
+import '@fontsource/barlow-semi-condensed/600.css';
 
 // Phaser dessine le texte sur un canvas : les polices doivent être chargées avant.
 const fontsReady = Promise.race([
   Promise.all([
-    document.fonts.load('64px "Sankofa Display"', 'ULTIMATE'),
-    document.fonts.load('800 32px "Ojuju"', 'COMBATTEZ'),
+    document.fonts.load('64px "Permanent Marker"', 'ULTIMATE ÉÔ'),
+    document.fonts.load('italic 800 32px "Barlow Condensed"', 'COMBATTEZ ÉÔ 0123'),
+    document.fonts.load('600 24px "Barlow Semi Condensed"', 'Défis réussis ÉÔ'),
   ]),
   new Promise((r) => setTimeout(r, 3000)), // on ne bloque jamais le jeu plus de 3 s
 ]);

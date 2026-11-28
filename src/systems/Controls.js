@@ -1,4 +1,5 @@
 import Phaser from 'phaser';
+import { FONT } from '../scenes/ui.js';
 
 // Fusionne clavier et boutons tactiles en un seul état de commande.
 // État « maintenu » : left, right, up, down. Impulsions (vraies une seule image) :
@@ -41,7 +42,7 @@ export class Controls {
       // x0, y0 : position mesurée depuis le coin (gauche ou droit) ; tout est mis à l'échelle k
       const x = x0 < W / 2 ? x0 * k : W - (W - x0) * k; const y = H - (H - y0) * k - (k - 1) * 48; const r = r0 * k; // un peu plus haut : ne cache pas la jauge SUPER
       const c = s.add.circle(x, y, r, color, 0.28).setStrokeStyle(3, 0xffffff, 0.55).setScrollFactor(0).setDepth(200);
-      const t = s.add.text(x, y, label, { fontFamily: '"Ojuju", sans-serif', fontSize: `${Math.round(r * 0.55)}px`, color: '#fff' })
+      const t = s.add.text(x, y, label, { fontFamily: FONT, fontSize: `${Math.round(r * 0.55)}px`, color: '#fff' })
         .setOrigin(0.5).setScrollFactor(0).setDepth(201).setAlpha(0.9);
       this.buttons.push({ id, x, y, r, c, t, kind, color });
     };

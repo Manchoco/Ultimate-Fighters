@@ -41,8 +41,10 @@ Technologies : [Phaser 3](https://phaser.io) + Vite. Les poses sont générées 
 - Illustrations des combattants : créées à partir des visuels fournis par Manchoco (générées avec Canva IA, détourées). Kôrô, le boss du mode Histoire, est un personnage original généré avec Canva IA.
 - Arènes : visuels fournis par Manchoco.
 - Animations : poses articulées (tête, bras, jambes) générées par déformation « marionnette » de chaque illustration, à partir d'un squelette détecté automatiquement.
-- Polices (licence OFL, programme des polices africaines de Google Fonts) : **Sankofa Display** (Batsirai Madzonga) pour les titres, **Ojuju** (Chisaokwu Joboson) pour l'interface.
-- Bruitages : synthétisés directement dans le navigateur (Web Audio).
+- Polices (licence OFL, Google Fonts) : **Permanent Marker** (Font Diner) pour les grandes annonces, **Barlow Condensed** et **Barlow Semi Condensed** (Jeremy Tribby) pour l'interface et les textes.
+- Effets d'impact : textures du **Particle Pack** de Kenney (CC0) — https://kenney.nl/assets/particle-pack — regroupées dans un atlas par `tools/fx_atlas.py`.
+- Sons de coups, de parade et de chute : **Impact Sounds** de Kenney (CC0) — https://kenney.nl/assets/impact-sounds.
+- Autres bruitages : synthétisés directement dans le navigateur (Web Audio) ; ils servent aussi de secours si un son enregistré n'est pas encore chargé.
 - Musiques, toutes sous licence **CC0** (domaine public), via OpenGameArt.org :
   - Menu : « Tropical Loop » — https://opengameart.org/content/tropical-loop
   - Thème 1 : « JRPG Epic Rock Battle Theme #1 » — HydroGene — https://opengameart.org/content/jrpg-epic-rock-battle-theme-1

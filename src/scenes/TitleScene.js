@@ -1,7 +1,7 @@
 import Phaser from 'phaser';
 import { FIGHTERS } from '../data/fighters.js';
 import { Sfx, Music } from '../systems/Sfx.js';
-import { FONT, FONT_TITLE, button, fullscreenButton, muteButton } from './ui.js';
+import { FONT, FONT_TITLE, button, fullscreenButton, muteButton, FONT_TEXT } from './ui.js';
 
 export const LEVEL_NAMES = ['FACILE', 'NORMAL', 'DIFFICILE'];
 
@@ -29,11 +29,14 @@ export class TitleScene extends Phaser.Scene {
       this.tweens.add({ targets: img, y: H - 4, duration: 500, delay: 80 * i, ease: 'Back.easeOut' });
     });
 
-    const title = this.add.text(W / 2, 128, 'ULTIMATE\nFIGHTERS', {
-      fontFamily: FONT_TITLE, fontSize: '112px', color: '#ffd23a', align: 'center', stroke: '#2a0a00', strokeThickness: 16, lineSpacing: -6,
-    }).setOrigin(0.5, 0.5);
+    const title = this.add.text(W / 2, 124, 'ULTIMATE\nFIGHTERS', {
+      fontFamily: FONT_TITLE, fontSize: '100px', color: '#ffd23a', align: 'center', stroke: '#2a0a00', strokeThickness: 14, lineSpacing: -8,
+      padding: { x: 16, y: 6 }, // marge : les lettres penchées ne sont pas rognées
+    }).setOrigin(0.5, 0.5).setAngle(-3); // légère inclinaison, comme les logos de jeux de combat
     title.setShadow(0, 8, '#000', 12, true, true);
-    this.tweens.add({ targets: title, scale: 1.03, yoyo: true, repeat: -1, duration: 1400, ease: 'Sine.easeInOut' });
+    const fit = Math.min(1, 222 / title.height, 1000 / title.width); // tient au-dessus du sous-titre
+    title.setScale(fit);
+    this.tweens.add({ targets: title, scale: fit * 1.03, yoyo: true, repeat: -1, duration: 1400, ease: 'Sine.easeInOut' });
     this.add.text(W / 2, 262, 'LES LÉGENDES DE CÔTE D\'IVOIRE', { fontFamily: FONT, fontSize: '28px', color: '#ffffff', stroke: '#000', strokeThickness: 5 }).setOrigin(0.5);
 
     const go = (mode) => { Sfx.unlock(); this.scene.start('Select', { mode, level: this.registry.get('level') }); };
@@ -48,7 +51,7 @@ export class TitleScene extends Phaser.Scene {
       try { localStorage.setItem('uf_level', String(level)); } catch (e) { /* ignore */ }
       lvl.setText(`DIFFICULTÉ : ${LEVEL_NAMES[level]}`);
     }, { size: 30 });
-    this.add.text(W / 2, 489, 'L\'ordinateur s\'adapte à ton niveau au fil des combats', { fontFamily: FONT, fontSize: '15px', color: '#ffffffcc', stroke: '#000', strokeThickness: 3 }).setOrigin(0.5);
+    this.add.text(W / 2, 489, 'L\'ordinateur s\'adapte à ton niveau au fil des combats', { fontFamily: FONT_TEXT, fontSize: '15px', color: '#ffffffcc', stroke: '#000', strokeThickness: 3 }).setOrigin(0.5);
     button(this, W / 2, 528, 'COMMENT JOUER', () => this.showHelp(), { size: 26, bg: '#00000099' });
 
     fullscreenButton(this);
@@ -82,7 +85,7 @@ export class TitleScene extends Phaser.Scene {
       'La jauge SUPER se remplit quand tu frappes et quand tu encaisses.',
       'Quand elle clignote, déclenche la super attaque de ton combattant !',
     ].join('\n');
-    const t = this.add.text(W / 2, 120, body, { fontFamily: FONT, fontSize: '21px', color: '#fff', align: 'center', lineSpacing: 7 }).setOrigin(0.5, 0);
+    const t = this.add.text(W / 2, 120, body, { fontFamily: FONT_TEXT, fontSize: '21px', color: '#fff', align: 'center', lineSpacing: 7 }).setOrigin(0.5, 0);
     const close = button(this, W / 2, H - 60, 'FERMER', () => c.destroy());
     c.add([bg, txt, t, close]);
   }

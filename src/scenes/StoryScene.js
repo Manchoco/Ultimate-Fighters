@@ -2,7 +2,7 @@ import Phaser from 'phaser';
 import { fighterById } from '../data/fighters.js';
 import { PROLOGUE, STORY } from '../data/story.js';
 import { Sfx, Music } from '../systems/Sfx.js';
-import { FONT, FONT_TITLE, button } from './ui.js';
+import { FONT, FONT_TITLE, button, FONT_TEXT } from './ui.js';
 import { applyCostume } from '../systems/Progress.js';
 import { Assets } from '../systems/Assets.js';
 
@@ -40,7 +40,7 @@ export class StoryScene extends Phaser.Scene {
 
     this.add.text(W / 2, 44, ending ? 'ÉPILOGUE' : 'MODE HISTOIRE', { fontFamily: FONT_TITLE, fontSize: '46px', color: '#ffd23a', stroke: '#000', strokeThickness: 8 }).setOrigin(0.5);
     this.add.rectangle(W / 2, H - 120, W - 120, 170, 0x000000, 0.72).setStrokeStyle(3, 0xffd23a, 0.8);
-    this.txt = this.add.text(W / 2, H - 120, '', { fontFamily: FONT, fontSize: '30px', color: '#fff', align: 'center', lineSpacing: 8, wordWrap: { width: W - 200 } }).setOrigin(0.5);
+    this.txt = this.add.text(W / 2, H - 120, '', { fontFamily: FONT_TEXT, fontSize: '30px', color: '#fff', align: 'center', lineSpacing: 8, wordWrap: { width: W - 200 } }).setOrigin(0.5);
     this.hint = this.add.text(W - 80, H - 44, '▶', { fontFamily: FONT, fontSize: '26px', color: '#ffd23a' }).setOrigin(0.5).setAlpha(0);
     this.tweens.add({ targets: this.hint, x: W - 72, yoyo: true, repeat: -1, duration: 400 });
     button(this, W - 110, 44, 'PASSER ▶▶', () => this.finish(), { size: 22, bg: '#00000099' });

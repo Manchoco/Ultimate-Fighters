@@ -7,7 +7,7 @@ import { fighterById } from '../data/fighters.js';
 import { STAGES } from '../data/stages.js';
 import { applyCostume } from '../systems/Progress.js';
 import { Arena } from '../systems/Arena.js';
-import { FONT } from './ui.js';
+import { FONT, FONT_TEXT } from './ui.js';
 import { Adapt } from '../systems/Adapt.js';
 import { Assets } from '../systems/Assets.js';
 
@@ -240,7 +240,7 @@ export class FightScene extends Phaser.Scene {
   speech(f, text) {
     if (!text) return;
     f.bubble?.destroy();
-    const t = this.add.text(0, 0, text, { fontFamily: FONT, fontSize: '22px', color: '#1a1020', align: 'center', wordWrap: { width: 300 } }).setOrigin(0.5);
+    const t = this.add.text(0, 0, text, { fontFamily: FONT_TEXT, fontSize: '22px', color: '#1a1020', align: 'center', wordWrap: { width: 300 } }).setOrigin(0.5);
     const bg = this.add.rectangle(0, 0, t.width + 28, t.height + 16, 0xfff6e0, 0.95).setStrokeStyle(3, f.data.color);
     const tail = this.add.triangle(0, t.height / 2 + 14, -10, 0, 10, 0, 0, 14, 0xfff6e0);
     const c = this.add.container(f.x, f.y - 440, [bg, tail, t]).setDepth(40).setScale(0.6).setAlpha(0);

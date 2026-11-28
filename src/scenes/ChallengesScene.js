@@ -1,6 +1,6 @@
 import Phaser from 'phaser';
 import { CHALLENGES, Progress, UNLOCKS } from '../systems/Progress.js';
-import { FONT, FONT_TITLE, button } from './ui.js';
+import { FONT, FONT_TITLE, button, FONT_TEXT } from './ui.js';
 import { Assets } from '../systems/Assets.js';
 
 // Liste des défis, de leur état et des récompenses
@@ -23,7 +23,7 @@ export class ChallengesScene extends Phaser.Scene {
       this.add.rectangle(x, y, 540, 58, ok ? 0x2a5a1f : 0x1c1640, 0.85).setOrigin(0).setStrokeStyle(2, ok ? 0x7dff6a : 0x555577);
       this.add.text(x + 16, y + 29, ok ? '✔' : '✖', { fontFamily: 'Arial', fontSize: '30px', color: ok ? '#7dff6a' : '#666688' }).setOrigin(0, 0.5);
       this.add.text(x + 58, y + 6, c.name.toUpperCase(), { fontFamily: FONT, fontSize: '22px', color: ok ? '#ffffff' : '#bbbbdd' });
-      this.add.text(x + 58, y + 33, c.desc, { fontFamily: FONT, fontSize: '15px', color: '#ddd' });
+      this.add.text(x + 58, y + 33, c.desc, { fontFamily: FONT_TEXT, fontSize: '15px', color: '#ddd' });
     });
 
     const rewards = [
@@ -31,7 +31,7 @@ export class ChallengesScene extends Phaser.Scene {
       `${UNLOCKS.ahouAt} défis : Ahou la Nuit${Progress.ahouUnlocked() ? ' (débloquée !)' : ''}`,
       `${UNLOCKS.goldAt} défis : tenue dorée pour tous`,
     ];
-    this.add.text(W / 2, 600, 'RÉCOMPENSES  —  ' + rewards.join('   ·   '), { fontFamily: FONT, fontSize: '15px', color: '#ffd23a', align: 'center', wordWrap: { width: 1180 } }).setOrigin(0.5, 0);
+    this.add.text(W / 2, 600, 'RÉCOMPENSES  —  ' + rewards.join('   ·   '), { fontFamily: FONT_TEXT, fontSize: '15px', color: '#ffd23a', align: 'center', wordWrap: { width: 1180 } }).setOrigin(0.5, 0);
     button(this, W / 2, 675, 'RETOUR', () => this.scene.start('Title'), { size: 30 });
     this.input.keyboard?.once('keydown-ESC', () => this.scene.start('Title'));
   }

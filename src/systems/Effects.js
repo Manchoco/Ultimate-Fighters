@@ -1,4 +1,5 @@
 import Phaser from 'phaser';
+import { FONT } from '../scenes/ui.js';
 
 // Effets visuels : étincelles d'impact, images rémanentes, bouclier, textes.
 export class Effects {
@@ -7,7 +8,36 @@ export class Effects {
     this.lastGhost = 0;
   }
 
+  // Image d'effet de l'atlas (textures Kenney CC0), animée puis détruite
+  fx(frame, x, y, { tint = 0xffffff, scale = 1, to = {}, dur = 250, add = true, depth = 30, angle = 0, ease = 'Quad.easeOut' } = {}) {
+    const s = this.scene;
+    const im = s.add.image(x, y, 'fx', frame).setScale(scale).setTint(tint).setDepth(depth).setAngle(angle);
+    if (add) im.setBlendMode(Phaser.BlendModes.ADD);
+    s.tweens.add({ targets: im, alpha: 0, ...to, duration: dur, ease, onComplete: () => im.destroy() });
+    return im;
+  }
+
+  get hasTex() { return this.scene.textures.exists('fx'); }
+
+  // Impact : éclat blanc + gerbe colorée + onde + traînées d'étincelles (plus gros si « big »)
   spark(x, y, color = 0xffffff, big = false) {
+    if (!this.hasTex) return this.sparkShapes(x, y, color, big);
+    const R = Phaser.Math.Between; const k = big ? 1.5 : 1;
+    // gerbe colorée en mélange normal : reste visible même sur un ciel clair
+    this.fx('splash', x, y, { tint: color, scale: 0.45 * k, add: false, to: { scale: 1.25 * k }, dur: big ? 300 : 200, depth: 29 });
+    this.fx(big ? 'starHeavy' : 'star', x, y, { tint: color, scale: 1.1 * k, to: { scale: 1.8 * k }, dur: big ? 260 : 180, angle: R(-20, 20) });
+    this.fx(big ? 'starHeavy' : 'star', x, y, { scale: 0.7 * k, to: { scale: 1.2 * k, angle: R(-40, 40) }, dur: 140, depth: 31 }); // cœur blanc
+    this.fx('ring', x, y, { tint: color, scale: 0.25, to: { scale: (big ? 2.4 : 1.4) }, dur: big ? 360 : 240 });
+    const n = big ? 8 : 5;
+    for (let i = 0; i < n; i++) {
+      const a = Math.random() * Math.PI * 2; const d = (big ? 150 : 90) * (0.6 + Math.random() * 0.6);
+      this.fx('streak', x, y, { tint: i % 2 ? 0xffffff : color, scale: 0.55 * k, angle: Phaser.Math.RadToDeg(a) + 90,
+        to: { x: x + Math.cos(a) * d, y: y + Math.sin(a) * d, scaleY: 0.1 }, dur: 220 + R(0, 120) });
+    }
+    if (big) this.fx('halo', x, y, { tint: color, scale: 0.6, to: { scale: 2.2 }, dur: 300, depth: 28 });
+  }
+
+  sparkShapes(x, y, color = 0xffffff, big = false) {
     const s = this.scene;
     const n = big ? 16 : 9;
     const ring = s.add.circle(x, y, big ? 26 : 16, color, 0).setStrokeStyle(big ? 8 : 5, color, 1).setDepth(30).setBlendMode(Phaser.BlendModes.ADD);
@@ -23,6 +53,14 @@ export class Effects {
 
   burst(x, y, color, n = 12) {
     const s = this.scene;
+    if (this.hasTex) {
+      for (let i = 0; i < n; i++) {
+        const a = Math.random() * Math.PI * 2; const d = 40 + Math.random() * 90;
+        this.fx(i % 3 ? 'glint' : 'dot', x, y, { tint: color, scale: 0.12 + Math.random() * 0.18,
+          to: { x: x + Math.cos(a) * d, y: y + Math.sin(a) * d - 30, scale: 0.05 }, dur: 380 + Math.random() * 220 });
+      }
+      return;
+    }
     for (let i = 0; i < n; i++) {
       const a = Math.random() * Math.PI * 2; const d = 40 + Math.random() * 80;
       const p = s.add.circle(x, y, 3 + Math.random() * 5, color, 0.9).setDepth(30).setBlendMode(Phaser.BlendModes.ADD);
@@ -72,6 +110,7 @@ export class Effects {
     const ev = s.time.addEvent({ delay: 45, repeat: Math.floor(dur / 45), callback: draw });
     s.tweens.add({ targets: g, alpha: 0, delay: dur * 0.6, duration: dur * 0.4, onComplete: () => { ev.remove(); g.destroy(); } });
     this.spark(x2, y2, color, false);
+    if (this.hasTex) this.fx('electric', x2, y2, { tint: color, scale: 0.5, to: { scale: 1.1, angle: Phaser.Math.Between(-40, 40) }, dur: 220, depth: 31 });
   }
 
   // Éclair blanc plein écran (flash)
@@ -130,6 +169,11 @@ export class Effects {
   // Onde de choc circulaire au sol
   shockRing(x, y, color) {
     const s = this.scene;
+    if (this.hasTex) { // anneau aplati au sol + poussière soulevée
+      this.fx('ring', x, y, { tint: color, scale: 0.5, to: { scaleX: 7, scaleY: 2.2 }, dur: 600, depth: 24 }).setScale(0.5, 0.16);
+      this.fx('halo', x, y, { tint: color, scale: 0.6, to: { scaleX: 4, scaleY: 1.2 }, dur: 450, depth: 23 }).setScale(0.6, 0.2);
+      return;
+    }
     const e = s.add.ellipse(x, y, 60, 18, color, 0).setStrokeStyle(8, color, 0.9).setDepth(24).setBlendMode(Phaser.BlendModes.ADD);
     s.tweens.add({ targets: e, scaleX: 16, scaleY: 6, alpha: 0, duration: 600, ease: 'Quad.easeOut', onComplete: () => e.destroy() });
   }
@@ -152,6 +196,8 @@ export class Effects {
       g.strokePath();
     }
     s.tweens.add({ targets: g, scale: 1.25, alpha: 0, duration: 300, onComplete: () => g.destroy() });
+    // entaille texturée par-dessus l'arc (atlas Kenney), orientée dans le sens du coup
+    if (this.hasTex) this.fx('slash', x + facing * radius * 0.25, y, { tint: color, scale: radius / 110, angle: facing > 0 ? 0 : 180, to: { scale: radius / 80 }, dur: 280, depth: 26 }).setFlipX(facing < 0);
   }
 
   // Parasites numériques (Téléportation)
@@ -223,6 +269,19 @@ export class Effects {
   // nuage de poussière au sol (atterrissage, chute, glissade)
   dust(x, y, power = 1) {
     const s = this.scene;
+    if (this.hasTex) { // volutes de fumée texturées (mélange normal, teinte terre)
+      const n = Math.round(3 + power * 4);
+      for (let i = 0; i < n; i++) {
+        const dir = Math.random() < 0.5 ? -1 : 1;
+        this.fx(i % 2 ? 'smoke' : 'cloud', x + Phaser.Math.Between(-20, 20), y - 10, {
+          tint: 0xd8c7a6, add: false, depth: 11, scale: 0.25 * (0.6 + power * 0.4), angle: Phaser.Math.Between(0, 360),
+          to: { x: x + dir * Phaser.Math.Between(30, 110) * power, y: y - Phaser.Math.Between(10, 60) * power, scale: 0.7 * (0.6 + power * 0.4), angle: `+=${dir * 60}` },
+          dur: Phaser.Math.Between(420, 700),
+        }).setAlpha(0.7);
+      }
+      if (power >= 1.2) for (let i = 0; i < 3; i++) this.fx('debris', x + Phaser.Math.Between(-30, 30), y - 6, { tint: 0x8a7458, add: false, depth: 11, scale: 0.18, to: { y: y - Phaser.Math.Between(40, 90), scale: 0.3 }, dur: 380 });
+      return;
+    }
     const n = Math.round(5 + power * 7);
     for (let i = 0; i < n; i++) {
       const dir = Math.random() < 0.5 ? -1 : 1;
@@ -236,7 +295,7 @@ export class Effects {
 
   floatText(x, y, text, color = '#ffffff', size = 40) {
     const t = this.scene.add.text(x, y, text, {
-      fontFamily: '"Ojuju", Impact, sans-serif', fontSize: `${size}px`, color, stroke: '#000', strokeThickness: 6,
+      fontFamily: FONT, fontSize: `${size}px`, color, stroke: '#000', strokeThickness: 6,
     }).setOrigin(0.5).setDepth(60);
     this.scene.tweens.add({ targets: t, y: y - 60, alpha: 0, duration: 900, ease: 'Quad.easeOut', onComplete: () => t.destroy() });
     return t;

@@ -1,8 +1,12 @@
 import { Sfx } from '../systems/Sfx.js';
 
-// Polices africaines libres (OFL) : Ojuju pour l'interface, Sankofa Display pour les titres
-export const FONT = '"Ojuju", Impact, sans-serif';
-export const FONT_TITLE = '"Sankofa Display", "Ojuju", serif';
+// Polices libres (OFL), chargées dans main.js avant le démarrage du jeu
+// Interface, noms, chiffres (une seule graisse chargée : 800 italique)
+export const FONT = '"Barlow Condensed", Impact, sans-serif';
+// Grandes annonces et titres : marqueur graffiti « street »
+export const FONT_TITLE = '"Permanent Marker", "Barlow Condensed", Impact, sans-serif';
+// Textes longs (récit, descriptions, aide) : droite, plus lisible
+export const FONT_TEXT = '"Barlow Semi Condensed", "Barlow Condensed", sans-serif';
 
 // Bouton texte réutilisable (souris, tactile, clavier via focus externe)
 export function button(scene, x, y, label, cb, opts = {}) {
