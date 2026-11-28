@@ -1,6 +1,6 @@
 import Phaser from 'phaser';
 import { CHALLENGES, Progress, UNLOCKS } from '../systems/Progress.js';
-import { FONT, FONT_TITLE, button, FONT_TEXT } from './ui.js';
+import { FONT, FONT_TITLE, button, FONT_TEXT, enableKeyNav } from './ui.js';
 import { Assets } from '../systems/Assets.js';
 
 // Liste des défis, de leur état et des récompenses
@@ -34,5 +34,6 @@ export class ChallengesScene extends Phaser.Scene {
     this.add.text(W / 2, 600, 'RÉCOMPENSES  —  ' + rewards.join('   ·   '), { fontFamily: FONT_TEXT, fontSize: '15px', color: '#ffd23a', align: 'center', wordWrap: { width: 1180 } }).setOrigin(0.5, 0);
     button(this, W / 2, 675, 'RETOUR', () => this.scene.start('Title'), { size: 30 });
     this.input.keyboard?.once('keydown-ESC', () => this.scene.start('Title'));
+    enableKeyNav(this);
   }
 }

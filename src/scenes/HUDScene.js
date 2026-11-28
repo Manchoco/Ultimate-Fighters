@@ -3,7 +3,7 @@ import { Controls } from '../systems/Controls.js';
 import { MAX_HP, MAX_SUPER } from '../systems/Fighter.js';
 import { Sfx } from '../systems/Sfx.js';
 
-import { FONT, FONT_TEXT, FONT_TITLE } from './ui.js';
+import { FONT, FONT_TEXT, FONT_TITLE, registerNav, enableKeyNav } from './ui.js';
 
 // Interface du combat, dans une scène séparée pour ne pas suivre le zoom de la caméra.
 export class HUDScene extends Phaser.Scene {
@@ -164,6 +164,7 @@ export class HUDScene extends Phaser.Scene {
     const mkBtn = (y, label, cb) => {
       const b = this.add.text(W / 2, y, label, { fontFamily: FONT, fontSize: '40px', color: '#fff', backgroundColor: '#2a1f5c', padding: { x: 30, y: 10 } }).setOrigin(0.5).setInteractive({ useHandCursor: true });
       b.on('pointerdown', () => { Sfx.select(); cb(); });
+      registerNav(this, b, cb);
       return b;
     };
     const resume = mkBtn(340, 'REPRENDRE', () => this.fight.togglePause());
@@ -171,6 +172,7 @@ export class HUDScene extends Phaser.Scene {
     const quit = mkBtn(520, 'QUITTER LE COMBAT', () => this.fight.quitToMenu());
     c.add([bg, title, resume, sound, quit]);
     this.pauseUI = c;
+    enableKeyNav(this); // actif seulement quand le menu pause est affiché
   }
 
   showPause(v) { if (this.pauseUI) this.pauseUI.setVisible(v); }

@@ -1,7 +1,7 @@
 import Phaser from 'phaser';
 import { FIGHTERS } from '../data/fighters.js';
 import { Sfx, Music } from '../systems/Sfx.js';
-import { FONT, FONT_TITLE, button, fullscreenButton, muteButton, FONT_TEXT } from './ui.js';
+import { FONT, FONT_TITLE, button, fullscreenButton, muteButton, FONT_TEXT, enableKeyNav } from './ui.js';
 
 export const LEVEL_NAMES = ['FACILE', 'NORMAL', 'DIFFICILE'];
 
@@ -61,7 +61,7 @@ export class TitleScene extends Phaser.Scene {
     // La musique ne peut démarrer qu'après une interaction (règle des navigateurs)
     const startMusic = () => Music.play(this, 'menu', 0.35);
     if (!this.sound.locked) startMusic(); else this.sound.once('unlocked', startMusic);
-    this.input.keyboard?.once('keydown-ENTER', () => go('story'));
+    enableKeyNav(this); // flèches/ZQSD pour choisir, Entrée pour valider (Entrée seule = HISTOIRE)
   }
 
   showHelp() {

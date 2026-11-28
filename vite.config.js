@@ -5,4 +5,10 @@ import { defineConfig } from 'vite';
 // et une nouvelle version force quand même leur mise à jour.
 export default defineConfig({
   define: { __BUILD__: JSON.stringify(Date.now().toString(36)) },
+  build: {
+    // Phaser (≈1,4 Mo) dans son propre fichier : il ne change pas d'une publication à l'autre,
+    // donc le navigateur le garde en cache et ne retélécharge que le code du jeu.
+    rollupOptions: { output: { manualChunks: { phaser: ['phaser'] } } },
+    chunkSizeWarningLimit: 1600,
+  },
 });

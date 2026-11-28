@@ -2,7 +2,7 @@ import { Assets } from '../systems/Assets.js';
 import Phaser from 'phaser';
 import { fighterById } from '../data/fighters.js';
 import { Sfx, Music } from '../systems/Sfx.js';
-import { FONT, button, FONT_TEXT, FONT_TITLE } from './ui.js';
+import { FONT, button, FONT_TEXT, FONT_TITLE, enableKeyNav } from './ui.js';
 import { Progress } from '../systems/Progress.js';
 
 export class ResultScene extends Phaser.Scene {
@@ -66,5 +66,6 @@ export class ResultScene extends Phaser.Scene {
       button(this, 860, by + 80, 'CHANGER DE COMBATTANTS', () => { Music.stop(this); this.scene.start('Select', { mode: 'free', level: c.level }); }, { size: 30 });
       button(this, 860, by + 150, 'MENU', toMenu);
     }
+    enableKeyNav(this);
   }
 }

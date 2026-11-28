@@ -22,6 +22,7 @@ Jeu de combat 2D jouable dans le navigateur, sur PC et sur téléphone.
 | Provoquer | T (remplit un peu la super, mais laisse sans défense) |
 | Super | O (quand la jauge clignote) |
 | Pause | Échap |
+| Menus | flèches ou ZQSD pour choisir, Entrée ou Espace pour valider |
 
 ### Commandes téléphone
 Le jeu passe en plein écran et en paysage au premier toucher (sur iPhone, Safari ne le permet pas : tourne le téléphone). Croix à gauche (double appui = ruée), boutons **P** (poing), **K** (pied), **S1**, **S2**, **SUP**, **PRISE** et **PROV.** à droite ; en plein écran, les boutons sont agrandis.
@@ -34,7 +35,7 @@ npm run dev      # serveur local
 npm run build    # version de production dans dist/
 ```
 
-Technologies : [Phaser 3](https://phaser.io) + Vite. Les poses sont générées par `tools/rig.py`. Déploiement : Vercel.
+Technologies : [Phaser 3](https://phaser.io) + Vite. Les poses sont générées par `tools/rig.py`. Déploiement : Vercel. Historique des versions et procédure de retour arrière : [CHANGELOG.md](CHANGELOG.md).
 
 ## Crédits
 
